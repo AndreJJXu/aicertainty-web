@@ -4,8 +4,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>逐轮对话记录 · 使用说明</title>
-<style>body{max-width:760px;margin:40px auto;padding:0 22px 64px;background:#f7f8f5;color:#20372e;font:17px/1.85 system-ui,sans-serif}a{color:#17654c}h1{line-height:1.3;font-size:32px}h2{font-size:22px;margin-top:32px}li{margin-bottom:14px}.note{background:#fff;border:1px solid #d6e0d7;border-radius:16px;padding:20px}small{color:#54675d}</style>
-<nav><a href="./">← 返回逐轮对话记录</a> · <a href="../">文献工作台</a> · <a href="/zh/research-tools/">AI Certainty 研究工具</a></nav>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<style>
+html{color-scheme:dark;background:#000}body{max-width:42rem;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 5rem;background:#000;color:#cbd5e1;font:1.0625rem/1.85 Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:3rem}nav a{display:inline-flex;align-items:center;min-height:38px;padding:.35rem 1.05rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#94a3b8;font-size:.875rem;text-decoration:none}nav a:hover{border-color:rgba(255,255,255,.28);color:#fff}a:focus-visible{outline:2px solid #5b9bff;outline-offset:3px}
+h1,h2,strong{color:#fff;font-weight:500}h1{margin:0 0 1.5rem;text-wrap:balance;font-size:clamp(2.125rem,1.6rem + 2.4vw,3.25rem);line-height:1.22}h2{margin:3.5rem 0 1rem;font-size:1.5rem}
+ol{margin:2rem 0;padding-left:1.4rem}li{margin-bottom:1rem;padding-left:.35rem}li::marker{color:#94a3b8}
+.note{padding:clamp(1.25rem,4vw,2rem);border:1px solid rgba(255,255,255,.1);border-radius:24px;background:#0c0e12}small{color:#7f8da3;font-size:.8125rem}
+</style>
+<nav><a href="./">← 返回逐轮对话记录</a><a href="../">文献工作台</a><a href="/zh/research-tools/">AI Certainty 研究工具</a></nav>
 <h1>保存原话，冻结当前信息。</h1>
 <p>这页帮助你准备并检查对话过程的研究记录。当前外网版可以记录、冻结和备份；真实模型评估与自动补问尚未启用。</p>
 <ol>
@@ -15,7 +23,7 @@
 <li><strong>继续补充、比较历史。</strong>新增原话后，旧节点会标为历史；重新冻结才能得到覆盖最新信息的节点。可随时查看各节点当时可见的原话。</li>
 <li><strong>导出备份。</strong>下载 JSON，或全选完整 JSON 文本手动复制保存。请确认备份确实保存成功。换设备时，在本页导入这份浏览器版备份；系统会校验完整记录并保留事件先后。</li>
 </ol>
-<div class="note"><strong>记录保存在当前浏览器。</strong>页面自身不会把填写的会话或备份发送给网站或模型；网站没有会话服务器、账号同步或自动模型调用。清理浏览器存储、切换浏览器或更换 HTTP／HTTPS 地址会影响记录的可见性，请先导出。在 Safari（包括 iPhone 上的 Safari）中，如果连续 7 个使用 Safari 的日子都没有在本站点击或输入，浏览器可能自动清除这些记录，请定期导出备份。</div>
+<div class="note"><strong>记录保存在当前浏览器。</strong>页面自身不会把填写的会话或备份发送给网站或模型；网站没有会话服务器、账号同步或自动模型调用。清理浏览器存储、切换浏览器或更换 HTTP／HTTPS 地址会影响记录的可见性，请先导出。在 Safari（包括 iPhone 上的 Safari）中，如果连续 7 个使用 Safari 的日子都没有在本站点击或输入，浏览器可能自动清除这些记录，请定期导出备份。把本站添加到主屏幕后，从图标打开时的记录与 Safari 里的分开保存、互不相通；要迁移，请在一处“导出／复制备份”，再到另一处“恢复已有备份”。删除主屏幕图标前，请先导出。</div>
 <h2>当前版本的边界</h2>
 <p>当前站点已启用 HTTPS，HTTP 地址会自动跳转到 HTTPS；此前在 HTTP 地址下保存的浏览器记录不会出现在 HTTPS 页面中。请仅使用匿名、非敏感研究记录，不填写真实身份或敏感病情。浏览器本地保存不等同于安全医疗档案。</p>
 <p>浏览器备份和本机研究运行时采用不同的载体，不直接互相导入。公开页面只接受自己的记录备份；不能把外部粘贴的评估、答案或自报状态导入为实际模型产物。哈希核对记录一致性，不认证作者身份或医学正确性。</p>

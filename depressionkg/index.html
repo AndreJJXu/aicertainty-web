@@ -3,30 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>DepressionKG · 公开文本研究工作台</title>
+  <link rel="manifest" href="/manifest-zh.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="AI Certainty">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <script src="/home-screen.js" defer></script>
+  <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>
-  <div class="app-shell">
-    <aside class="sidebar" aria-label="工作台导航">
-      <a class="brand" href="#materials"><span class="brand-symbol" aria-hidden="true">D<span>·</span></span><span>DepressionKG<small>循证研究工作台</small></span></a>
-      <p class="nav-heading">研究空间</p>
-      <nav class="main-nav" aria-label="主要页面">
-        <button type="button" data-view="materials" class="nav-item is-current" aria-current="page"><span class="nav-icon" aria-hidden="true">⌕</span>问题与材料</button>
-        <button type="button" data-view="answers" class="nav-item"><span class="nav-icon" aria-hidden="true">↔</span>历史回答</button>
-        <button type="button" data-view="feedback" class="nav-item"><span class="nav-icon" aria-hidden="true">☷</span>改进清单<span id="feedback-count" class="nav-count" hidden></span></button>
-      <a id="depressionkg-consultation-entry" class="nav-item" href="./consultations/">逐轮对话记录（新） →</a></nav>
-      <div class="sidebar-note"><span class="small-dot" aria-hidden="true"></span><p>研究候选<br><span>临床资格尚未评估</span></p></div>
-      <a class="archive-link" href="#materials">返回研究材料 <span aria-hidden="true">↗</span></a>
-    </aside>
+  <header class="site-header"><div class="header-row">
+    <a class="wordmark" href="/zh/"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M21.5 5.5a11 11 0 1 0 0 17M19 9a6.5 6.5 0 1 0 0 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="23" cy="14" r="1.75" fill="currentColor"/></svg>AI Certainty</a>
+    <p class="page-name" aria-hidden="true">DepressionKG</p>
+    <nav class="site-nav" aria-label="AI Certainty 网站"><a href="/zh/research/">研究</a><a class="is-active" href="/zh/research-tools/">研究工具</a><a href="/zh/principles/">原则</a><a href="/zh/about/">关于</a><a href="/zh/contact/">合作联系</a></nav>
+  </div></header>
 
     <main id="main-content" class="main-content" tabindex="-1">
-      <a class="back-to-site" href="/zh/research-tools/">← AI Certainty 研究工具</a>
-      <header class="page-header"><div><p class="eyebrow">LOCAL RESEARCH</p><h1 id="page-title">从问题出发，回到原文。</h1><p id="page-description" class="page-description">查找已有材料，核对它能说明什么，再记录尚未解决的问题。</p></div><span id="library-summary" class="local-label">正在载入公开文本…</span></header>
-      <section class="browser-storage-note" aria-label="本浏览器保存范围"><div><strong>仅此浏览器保存；不上传网站；换设备不自动同步。</strong><p>请在一个标签页中使用，并定期导出备份。Safari（包括 iPhone）在连续 7 个使用日没有在本站操作后，可能自动清除这些记录。记录链只核对保存内容的一致性，不认证记录来源。</p><p id="storage-status" role="status" aria-live="polite">正在核对本浏览器记录…</p></div><button id="export-records" class="button quiet" type="button">导出我的记录 JSON</button></section>
+      <div class="page-header">
+        <a class="back-to-site" href="/zh/research-tools/">← AI Certainty 研究工具</a>
+        <p class="bars">DepressionKG · 循证研究工作台</p>
+        <h1 id="page-title">从问题出发，回到原文。</h1>
+        <p id="page-description" class="lede">查找已有材料，核对它能说明什么，再记录尚未解决的问题。</p>
+        <nav class="tabs" aria-label="主要页面">
+          <button type="button" data-view="materials" class="tab is-current" aria-current="page">问题与材料</button>
+          <button type="button" data-view="answers" class="tab">历史回答</button>
+          <button type="button" data-view="feedback" class="tab">改进清单<span id="feedback-count" class="nav-count" hidden></span></button>
+          <a id="depressionkg-consultation-entry" class="tab" href="./consultations/">逐轮对话记录（新） →</a>
+        </nav>
+        <p class="page-facts"><span>研究候选 · 临床资格尚未评估</span><span id="library-summary">正在载入公开文本…</span></p>
+      </div>
+      <section class="browser-storage-note" aria-label="本浏览器保存范围"><div class="notice"><strong>仅此浏览器保存；不上传网站；换设备不自动同步。</strong><p>请在一个标签页中使用，并定期导出备份。Safari（包括 iPhone）在连续 7 个使用日没有在本站操作后，可能自动清除这些记录。从主屏幕图标打开时，记录与 Safari 里的分开保存、互不相通。记录链只核对保存内容的一致性，不认证记录来源。</p><p id="storage-status" role="status" aria-live="polite">正在核对本浏览器记录…</p></div><button id="export-records" class="button quiet" type="button">导出我的记录 JSON</button></section>
       <section id="export-panel" class="panel export-panel" aria-labelledby="export-heading" hidden>
         <div class="section-top"><h2 id="export-heading">备份当前浏览器记录</h2><button id="close-export" type="button" class="text-button">关闭备份文本</button></div>
         <p>下面与下载文件使用同一份完整 JSON。下载被拦时，可以全选后手动复制保存；请自行确认文件或文本已保存。内容没有上传网站。</p>
@@ -70,12 +84,11 @@
 
       <section id="feedback-view" aria-label="改进清单" hidden>
         <div class="feedback-toolbar"><div><h2>把发现的问题留下来。</h2><p>问题和处理记录只保存在当前浏览器，原回答与原文不会被改写。</p></div><button id="new-feedback" class="button primary" type="button">＋ 记录问题</button></div>
-        <div class="feedback-filters" role="group" aria-label="筛选处理状态"><button type="button" data-filter="all" class="filter-button is-current" aria-pressed="true">全部</button><button type="button" data-filter="active" class="filter-button" aria-pressed="false">待处理</button><button type="button" data-filter="resolved" class="filter-button" aria-pressed="false">已处理</button><button id="refresh-feedback" class="text-button" type="button">刷新清单</button></div>
+        <div class="feedback-filters" role="group" aria-label="筛选处理状态"><button type="button" data-filter="all" class="tab is-current" aria-pressed="true">全部</button><button type="button" data-filter="active" class="tab" aria-pressed="false">待处理</button><button type="button" data-filter="resolved" class="tab" aria-pressed="false">已处理</button><button id="refresh-feedback" class="text-button" type="button">刷新清单</button></div>
         <div id="feedback-status" class="inline-status" role="status" aria-live="polite"></div><div id="feedback-list" class="feedback-list"></div>
       </section>
       <footer class="page-footer"><span>材料、回答与问题，分别保留。</span><span>不会向网站上传问题或反馈。</span></footer>
     </main>
-  </div>
 
   <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-dialog-title">
     <div class="dialog-heading"><div><p class="eyebrow">KEEP A NOTE</p><h2 id="feedback-dialog-title">记录所见的问题</h2></div><button id="close-feedback" class="icon-button" type="button" aria-label="关闭问题记录">×</button></div>

@@ -1,0 +1,17 @@
+{
+  "name": "AI Certainty",
+  "short_name": "AI Certainty",
+  "description": "AI Certainty 研究如何让 AI 理解人、随需求变化而调整，并检验是否真的有帮助；研究基础是测量、证据与评估。",
+  "lang": "zh-Hans",
+  "dir": "ltr",
+  "start_url": "./zh/",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
