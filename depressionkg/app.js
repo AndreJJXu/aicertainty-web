@@ -32,9 +32,9 @@ import {STRATEGY,sha256,validateCorpus,safeURL,searchCorpus,freezeSearch,restore
   const statuses = { open: "待核查", investigating: "核查中", planned: "已列入计划", resolved: "已处理", wont_fix: "暂不处理" };
   const categories = { retrieval: "检索材料", source: "原文内容", binding: "回答与引用", experience: "使用体验", other: "其他" };
   const pageInfo = {
-    materials: ["从问题出发，回到原文。", "查找已有材料，核对它能说明什么，再记录尚未解决的问题。"],
-    answers: ["让回答与依据，一起接受检查。", "查看真实保存的历史候选回答，沿每个片段双向核对原文。"],
-    feedback: ["把观察，变成下一步改进。", "留下具体问题和处理经过，保留原始材料与回答。"],
+    materials: ["从问题出发，回到原文", "查找已有材料，核对它能说明什么，再记录尚未解决的问题。"],
+    answers: ["让回答与依据，一起接受检查", "查看真实保存的历史候选回答，沿每个片段双向核对原文。"],
+    feedback: ["把观察，变成下一步改进", "留下具体问题和处理经过，保留原始材料与回答。"],
   };
 
   function setStatus(node, message, error = false) {
@@ -224,7 +224,7 @@ import {STRATEGY,sha256,validateCorpus,safeURL,searchCorpus,freezeSearch,restore
       if (active) node.setAttribute("aria-current", "page");
       else node.removeAttribute("aria-current");
     }
-    $("page-title").textContent = pageInfo[view][0];
+    $("page-title").replaceChildren(...pageInfo[view][0].split(/(?<=，)/).map((clause) => el("span", clause))); // lines end at the comma
     $("page-description").textContent = pageInfo[view][1];
     setStatus($("app-status"), "");
   }
@@ -347,7 +347,7 @@ import {STRATEGY,sha256,validateCorpus,safeURL,searchCorpus,freezeSearch,restore
     $("search-intro").hidden = true;
     $("search-results").hidden = false;
     const card = el("section", undefined, "panel state-card");
-    card.append(el("h2", "这次检索没有完成。"), el("p", message), button("记录检索问题", "button quiet", () => openFeedback(null, "检索未完成", "retrieval")));
+    card.append(el("h2", "这次检索没有完成"), el("p", message), button("记录检索问题", "button quiet", () => openFeedback(null, "检索未完成", "retrieval")));
     $("search-results").replaceChildren(card);
     $("search-content").setAttribute("aria-busy", "false");
     clearReader($("search-reader"), "没有可显示的新检索片段。", "可以调整问题后重新查找。");
@@ -366,7 +366,7 @@ import {STRATEGY,sha256,validateCorpus,safeURL,searchCorpus,freezeSearch,restore
     container.replaceChildren();
     if (!result.spans.length) {
       const card = el("section", undefined, "panel state-card");
-      card.append(el("h2", result.status === "failed" ? "检索记录未能交付材料。" : "在当前材料中，没有找到可交付片段。"),
+      card.append(el("h2", result.status === "failed" ? "检索记录未能交付材料" : "在当前材料中，没有找到可交付片段"),
         el("p", "这不等于文献中没有证据。当前只查找公开文本，你可以改用量表名称、时间、适用人群等具体线索。"),
         button("调整问题", "button quiet", () => $("question-input").focus()),
         button("记录材料缺口", "text-button", () => openFeedback(null, "当前问题未找到材料", "retrieval")));
@@ -726,7 +726,7 @@ import {STRATEGY,sha256,validateCorpus,safeURL,searchCorpus,freezeSearch,restore
     container.replaceChildren();
     if (!filtered.length) {
       const empty = el("div", undefined, "panel feedback-empty");
-      empty.append(el("h2", state.feedback.length ? "这个分类下还没有记录。" : "还没有记录问题。"),
+      empty.append(el("h2", state.feedback.length ? "这个分类下还没有记录" : "还没有记录问题"),
         el("p", "阅读材料或核查回答时，可以从具体片段记录问题，也可以先写一条使用观察。"),
         button("记录第一个问题", "button quiet", () => openFeedback()));
       container.append(empty);

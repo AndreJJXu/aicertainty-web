@@ -2,19 +2,20 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>逐轮对话记录 · 使用说明</title>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <style>
-html{color-scheme:dark;background:#000}body{max-width:42rem;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 5rem;background:#000;color:#cbd5e1;font:1.0625rem/1.85 Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+@font-face{font-family:MiSans;font-weight:400;font-display:swap;src:url("/fonts/misans-regular.woff2") format("woff2");unicode-range:U+2014,U+2026,U+2190-2199,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}@font-face{font-family:MiSans;font-weight:500 700;font-display:swap;src:url("/fonts/misans-medium.woff2") format("woff2");unicode-range:U+2014,U+2026,U+2190-2199,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+html{color-scheme:dark;background:#000}body{max-width:42rem;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 5rem;background:#000;color:#cbd5e1;font:1.0625rem/1.85 MiSans,Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:3rem}nav a{display:inline-flex;align-items:center;min-height:38px;padding:.35rem 1.05rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#94a3b8;font-size:.875rem;text-decoration:none}nav a:hover{border-color:rgba(255,255,255,.28);color:#fff}a:focus-visible{outline:2px solid #5b9bff;outline-offset:3px}
-h1,h2,strong{color:#fff;font-weight:500}h1{margin:0 0 1.5rem;text-wrap:balance;font-size:clamp(2.125rem,1.6rem + 2.4vw,3.25rem);line-height:1.22}h2{margin:3.5rem 0 1rem;font-size:1.5rem}
-ol{margin:2rem 0;padding-left:1.4rem}li{margin-bottom:1rem;padding-left:.35rem}li::marker{color:#94a3b8}
+h1,h2,strong{color:#fff;font-weight:500}h1{margin:0 0 1.5rem;font-weight:400;text-wrap:balance;font-size:clamp(2.125rem,1.6rem + 2.4vw,3.25rem);line-height:1.22}h1 span{display:inline-block}h2{margin:3.5rem 0 1rem;font-size:1.5rem}
+ol{margin:2rem 0;padding-left:1.4rem}li{margin-bottom:1rem;padding-left:.35rem}p,li{text-wrap:pretty}li::marker{color:#94a3b8}
 .note{padding:clamp(1.25rem,4vw,2rem);border:1px solid rgba(255,255,255,.1);border-radius:24px;background:#0c0e12}small{color:#7f8da3;font-size:.8125rem}
 </style>
 <nav><a href="./">← 返回逐轮对话记录</a><a href="../">文献工作台</a><a href="/zh/research-tools/">AI Certainty 研究工具</a></nav>
-<h1>保存原话，冻结当前信息。</h1>
+<h1><span>保存原话，</span><span>冻结当前信息</span></h1>
 <p>这页帮助你准备并检查对话过程的研究记录。当前外网版可以记录、冻结和备份；真实模型评估与自动补问尚未启用。</p>
 <ol>
 <li><strong>新建会话。</strong>使用匿名案例编号作为标题。也可以显式载入完全构造的示例，先试操作。</li>
@@ -28,5 +29,5 @@ ol{margin:2rem 0;padding-left:1.4rem}li{margin-bottom:1rem;padding-left:.35rem}l
 <p>当前站点已启用 HTTPS，HTTP 地址会自动跳转到 HTTPS；此前在 HTTP 地址下保存的浏览器记录不会出现在 HTTPS 页面中。请仅使用匿名、非敏感研究记录，不填写真实身份或敏感病情。浏览器本地保存不等同于安全医疗档案。</p>
 <p>浏览器备份和本机研究运行时采用不同的载体，不直接互相导入。公开页面只接受自己的记录备份；不能把外部粘贴的评估、答案或自报状态导入为实际模型产物。哈希核对记录一致性，不认证作者身份或医学正确性。</p>
 <p>现有文献工作台仍提供四份公开许可文字、239 个原块及一份 D1 历史候选。查询材料与保存对话记录是两个操作，当前没有自动将检索结果送入新的模型回答。</p>
-<p><small>2026-10-23 · 外网对话记录浏览器版 001 · research_candidate · 临床资格 not_evaluated</small></p>
+<p><small>2026-10-23 · 外网对话记录浏览器版 001 · research_candidate · 临床资格 not_evaluated<br>中文字体：MiSans</small></p>
 </html>
