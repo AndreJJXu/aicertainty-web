@@ -20,7 +20,7 @@
   --fill: linear-gradient(135deg, #1b55d6, #2b6fee);
   --warn: #ff8080;
   --column: 42rem;
-  --wide: 68rem;
+  --wide: calc(90rem - 2 * var(--gutter)); /* the frame: 90rem (1440px) with its gutters, as in src/styles/global.css */
   --gutter: clamp(1.25rem, 4.5vw, 4.0625rem);
   --bar: 64px;
 }
@@ -56,6 +56,7 @@ button:disabled { opacity: .45; cursor: default; }
 
 /* Head of a page */
 .page-header { max-width: var(--column); margin: 0 auto; padding-top: clamp(2rem, 5vw, 4rem); }
+@media (min-width: 1100px) { .page-header { margin: 0; } } /* from 1100px the page starts at the left edge of the frame, as on the rest of the site */
 .back-to-site { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 1.25rem; color: var(--faint); font-size: .9375rem; text-decoration: none; }
 .back-to-site:hover { color: var(--ink); }
 .bars { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.1rem; color: var(--secondary); font-size: .8125rem; font-weight: 500; letter-spacing: .06em; }
