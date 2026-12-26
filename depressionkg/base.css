@@ -20,7 +20,7 @@
   --fill: linear-gradient(135deg, #1b55d6, #2b6fee);
   --warn: #ff8080;
   --column: 42rem;
-  --wide: calc(90rem - 2 * var(--gutter)); /* the frame: 90rem (1440px) with its gutters, as in src/styles/global.css */
+  --wide: calc(115rem - 2 * var(--gutter)); /* the frame: at most 115rem (1840px) with its gutters, as in src/styles/global.css */
   --gutter: clamp(1.25rem, 4.5vw, 4.0625rem);
   --bar: 64px;
 }
@@ -46,7 +46,7 @@ button:disabled { opacity: .45; cursor: default; }
 .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); }
 .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header::before { background: var(--paper); } }
-.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--bar); padding-inline: var(--gutter); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--bar); padding-inline: max(var(--gutter), calc(50% - 57.5rem + var(--gutter))); }
 .wordmark { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--ink); font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .wordmark svg { flex: none; width: 24px; height: 24px; }
 .wordmark:hover { color: var(--ink); }
