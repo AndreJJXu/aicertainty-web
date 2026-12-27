@@ -50,7 +50,6 @@ button:disabled { opacity: .45; cursor: default; }
 .wordmark { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--ink); font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .wordmark svg { flex: none; width: 24px; height: 24px; }
 .wordmark:hover { color: var(--ink); }
-.page-name { display: none; font-size: 1.0625rem; font-weight: 500; }
 .site-nav { display: flex; gap: 1.5rem; }
 .site-nav a { display: none; align-items: center; min-height: 44px; color: var(--ink); font-size: .9375rem; text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-nav .is-active { color: var(--accent); }
@@ -106,9 +105,10 @@ details > summary:hover { color: var(--accent); }
 .page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-top: clamp(3rem, 7vw, 5rem); padding-block: 1.75rem 3rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: .8125rem; }
 
 @media (min-width: 1024px) {
-  .header-row { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .page-name { display: block; }
+  .header-row { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 2.5rem; }
+  .header-row > .wordmark { justify-self: start; }
   .site-nav { justify-self: end; }
+  .site-parts { gap: 2rem; }
   .site-nav a { display: inline-flex; }
 }
 /* On a phone or a touch screen, everything that can be tapped answers within 44px. */
